@@ -1,0 +1,7 @@
+[book]
+authors = ["Philipp Keese"]
+language = "en"
+multilingual = false
+src = "src"
+title = "STM32 Kernel Development"
+create_missing = false
