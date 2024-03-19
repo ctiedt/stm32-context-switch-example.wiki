@@ -2,10 +2,6 @@
 
 Um einen möglichst schnellen Einstieg in das Projekt zu ermöglichen werden in diesem Kapitel die verwendete Hardware, Software und ein minimaler Setup mithilfe von [CLion](https://www.jetbrains.com/clion/) beschrieben.
 
-- STM32 Board & Toolchain
-- Debugger in CLion einrichten
-- Nützliche Tools (TeraTerm, GDB console, stlink)Mit Verweis auf embedded Rust book
-
 
 ## Verwendete Hardware
 
@@ -35,6 +31,8 @@ Dazu muss ein neues Target erstell werden:
 
 Nun sollte ein die IDE bereit sein:  
 ![CLion Run Button](assets/run_button.png)
+
+**ACHTUNG: Es muss noch unter "build" im Target Setup ein neues externes Tool hinzugefügt werden, welches Cargo nutzt um zu kompilieren.**
 
 Um später über die serielle Schnittstelle zu kommunizieren, kann ein Programm wie [Tera Term](https://github.com/TeraTermProject/teraterm) oder [PuTTY](https://www.putty.org/) genutzt werden.
 Die Software [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html) kann dabei helfen, sich mit den Fähigkeiten des verbauten Mikrocontrollers vertraut zu machen.
