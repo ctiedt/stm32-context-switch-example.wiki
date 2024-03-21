@@ -10,19 +10,14 @@ Die Cortex-M4 CPU unterstützt zwei Privilegierungsstufen: während *privilegier
 Um die Trennung zwischen Kernel- und User-Mode zu erleichtern, hat der Prozessor zwei Stack-Pointer: den *Main Stack Pointer (MSP)* und den *Process Stack Pointer (PSP)*.
 Die CPU kann in zwei Modi agieren: im *Handler mode* wird der MSP genutzt und Code ist privilegiert. Im *Thread mode* kann auch der PSP genutzt werden und die unprivilegierte Ausführung ist möglich.
 
-Der Kernel läuft größtenteils im Handler-Modus, daher nennen wir diesen in dieser Dokumentation auch *Kernel-Modus*.
-Normale Nutzerprogramme werden im unprivilegierten Thread-Modus auf dem Process-Stack ausgeführt, genannt *User-Modus*.
-Nach dem Reset wird das Programm im privilegierten Thread-Modus auf dem Main Stack ausgeführt, in dieser Dokumentation *Boot-Modus* genannt.
-Zuletzt gibt es noch einen speziellen Thread, welcher vom Kernel als Ausweichoption genutzt wird. 
-Dieser läuft im unprivilegierten Thread-Modus auf dem Main-Stack und wird *Idle-Modus* genannt.
+Dieses Dokument nutzt vier Kombinationen aus Modus, Stack und Privilegien:
 
-| Name   | Stack   | Modus   | Privilegien   |
-| ------ | ------- | ------- | ------------- |
-| Boot   | Main    | Thread  | Alle          |
-| Idle   | Main    | Thread  | Eingeschränkt |
-| Kernel | Main    | Handler | Alle          |
-| User   | Process | Thread  | Eingeschränkt |
-
+| Name   | Stack   | Modus   | Privilegien   | Beschreibung                                                       |
+| ------ | ------- | ------- | ------------- | ------------------------------------------------------------------ |
+| Boot   | Main    | Thread  | Alle          | Durch Hardware nach dem Reset ausgewählt.                          |
+| Idle   | Main    | Thread  | Eingeschränkt | Für den speziellen *Idle-Task* vom Kernel genutzt.                 |
+| Kernel | Main    | Handler | Alle          | Während der Behandlung von Exceptions und Kernel-Aufgaben genutzt. |
+| User   | Process | Thread  | Eingeschränkt | Modus für Nutzerprogramme.                                         |
 
 
 ## Cortex-M4 Exception Handling
@@ -54,8 +49,8 @@ Wird die Floating Point Unit genutzt, werden deren Register ebenfalls auf dem St
 ![Ein Diagramm der möglichen Exception-Frames](assets/exception_frame.png)
 
 Gleichzeitig dazu wird ein Wert in das *Link Register (LR)* geladen, welcher den unterbrochenen Kontext beschreibt.
-Nachdem die Exception behandelt wurde, muss ein Sprung (`bx LR`) ausgeführt werden.
-Dieser wird in der Dokumentation[^pm0214] als *EXC_RETURN* bezeichnet und kann 6 verschiedene Werte annehmen.
+Nachdem die Exception behandelt wurde, muss ein Rücksprung (`bx LR`) ausgeführt werden.
+Dieser wird in der Dokumentation[^pm0214] als *EXC_RETURN* bezeichnet und kann sechs verschiedene Werte annehmen.
 
 | EXC_RETURN | Beschreibung                                                              |
 | ---------- | ------------------------------------------------------------------------- |
@@ -66,7 +61,7 @@ Dieser wird in der Dokumentation[^pm0214] als *EXC_RETURN* bezeichnet und kann 6
 | 0xFFFFFFE9 | Rückkehr in den Thread-Modus mit MSP, FP Register wiederherstellen        |
 | 0xFFFFFFED | Rückkehr in den Thread-Modus mit PSP, FP Register wiederherstellen        |
 
-Die untersten 5 Bits haben also folgende Bedeutung:
+Die untersten 5 Bits haben folgende Bedeutung:
 
 | Bit | Bedeutung                         |
 | --- | --------------------------------- |
