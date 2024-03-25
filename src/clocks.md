@@ -71,6 +71,6 @@ Im nächsten [Kapitel zum Boot-Prozess und Thread-Modell](threads.md) wird hiera
 
 ## Auswirkungen des System-Timers auf die Performance
 
-Die Wahl des Intervals, in welchem der System-Timer auslösen soll kann die Performance des gesamten Systems beeinflussen.
-Ein zu kurzes Interval lässt nicht genug Zeit um tatsächlich wertvolle Arbeit zu verrichten und ein zu langes Interval wirkt sich negativ auf die Latenz aus.
+Die Wahl des Intervalls, in welchem der System-Timer auslösen soll kann die Performance des gesamten Systems beeinflussen.
+Ein zu kurzes Intervall lässt nicht genug Zeit um tatsächlich wertvolle Arbeit zu verrichten und ein zu langes Intervall wirkt sich negativ auf die Latenz aus.
 Im [Kapitel zur Nutzung des UARTs](uart.md) wird darauf weiter eingegangen.
