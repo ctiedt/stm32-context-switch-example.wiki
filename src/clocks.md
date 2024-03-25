@@ -67,7 +67,7 @@ Damit ist die Konfiguration des Systemtakts und des System-Timers abgeschlossen 
 **Wichtig:**
 Wie im [vorherigen Kapitel](kernel.md) beschrieben, kann der Thread-Modus auf dem Cortex-M4 Prozessor im unprivilegierten Modus laufen.
 In diesem Modus darf die Konfiguration des System-Timers nicht verändert werden.
-Im nächsten [Kapitel zum Boot-Prozess und Thread-Modell](boot.md) wird hierauf weiter eingegangen.
+Im nächsten [Kapitel zum Boot-Prozess und Thread-Modell](threads.md) wird hierauf weiter eingegangen.
 
 ## Auswirkungen des System-Timers auf die Performance
 

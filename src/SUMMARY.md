@@ -4,7 +4,7 @@
 - [Motivation: Wozu dient dieses Projekt?](motivation.md)
 - [Kernel-Design auf dem Cortex-M4](kernel.md)
 - [Clocks & Systemtimer](clocks.md)
-- [Thread-Modell & Boot-Prozess](boot.md)
+- [Thread-Modell & Boot-Prozess](threads.md)
 - [Kernel-Task Handler](kernel_task_handler.md)
 - [Dispatcher](dispatcher.md)
 - [Systemaufrufe](system_calls.md)
