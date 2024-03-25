@@ -11,6 +11,7 @@
 - [UART & lange Systemaufrufe](uart.md)
 - [Future Work](future_work.md)
 
+```
 Kapitel 0: Genutzte Hardware und Tool Setup
 - STM32 Board & Toolchain
 - Debugger in CLion einrichten
@@ -98,4 +99,10 @@ Kapitel 9: Future Work
 - Konfigurierbare Priorität & Deadlines (RT)
 - Kernel-Mode Thread (CONTROL Register als Kontext)
 - FPU Kontext speichern
-- 
+```
+
+## Quellen
+https://sudonull.com/post/69959-How-to-make-a-context-switch-on-STM32-Embox-Blog
+https://web.archive.org/web/20230927022503/https://jeelabs.org/202x/jeeh/pendsvc/
+https://interrupt.memfault.com/blog/arm-cortex-m-exceptions-and-nvic#built-in-exceptions
+https://www.embeddedrelated.com/showarticle/878.php

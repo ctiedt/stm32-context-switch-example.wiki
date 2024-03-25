@@ -63,7 +63,6 @@ Um Rust-typische Fehlermeldungen dennoch nutzen zu können, implementiert dieses
 Das [Embedded Rust Book](https://docs.rust-embedded.org/book/) bietet weitere Einblicke in die Nutzung von Rust in eingebetteten Systemen.
 
 
-
 [^toolchain]: Die ARM Cortex-M4 CPU nutzt den [ARMv7E-M Thumb](https://developer.arm.com/documentation/ddi0439/b/CHDDIGAC) Instruktionssatz. 
 Der Rust-Compiler unterstützt diese Architektur als [Tier 2 without Host Tools](https://doc.rust-lang.org/nightly/rustc/platform-support.html#tier-2-without-host-tools). 
 Sie [unterscheidet](https://www.st.com/content/st_com/en/arm-32-bit-microcontrollers/arm-cortex-m4.html) sich von der ARMv7-M Architektur durch eine optinale floating point unit und Vektorinstruktionen.
