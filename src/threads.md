@@ -36,6 +36,7 @@ Der Scheduler wählt nach dem [Round Robin-Verfahren](https://en.wikipedia.org/w
 Die Reihenfolge hierbei entspricht der umgekehrten Reihenfolge beim Start des Threads.
 Started Thread A also Threads B und danach C, wird nach Thread C zuerst Thread B genommen, bevor Thread A wieder laufen darf.
 Dabei werden blockierte Threads übersprungen und beim Erreichen des Listenendes erneut am Anfang begonnen.
+Intern wird die Liste von Threads als [einfach verkettete Liste](https://en.wikipedia.org/wiki/Linked_list) dargestellt.
 
 Um den Dispatcher möglichst simpel zu gestalten, geht dieser davon aus, nach dem Aufruf des Schedulers garantiert in einen lauffähigen Thread zurückkehren zu können.
 Demnach muss der Scheduler in allen Fällen einen lauffähigen Thread finden.
