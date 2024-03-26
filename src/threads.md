@@ -1,6 +1,6 @@
-# Thread-Modell & Boot-Prozess
+# Boot-Prozess & Thread-Modell
 
-Dieses Kapitel befasst sich mit den notwendigen Datenstrukturen um Threads darzustellen, dem genauen Ablauf des Boot-Prozesses und dem Start des Kernels.
+Dieses Kapitel befasst sich mit dem Ablauf des Boot-Prozesses und dem Multithreading-Modell des Kernels.
 
 ## Boot im privilegierten Thread-Modus
 
@@ -27,9 +27,9 @@ Für den Boot-Prozess ist nur die Existenz dieses Mechanismus relevant.
 ## Thread-Modell
 
 Um mehrere Aufgaben gleichzeitig auszuführen, unterstützt der Kernel die Ausführung auf mehreren Threads.
-Alle Nutzer-Threads haben dieselben Privilegien und können somit auf den gleichen Speicherbereich zugreifen.
-Es wird keine Isolation zwischen Threads erzwungen.
+Es wird keine Isolation zwischen Threads erzwungen, daher können alle Threads auf dieselben Speicherbereiche zugreifen.
 Jeder Thread besitzt einen eigenen Stack und kann unabhängig von anderen Threads blockiert werden, zum Beispiel um auf eine Übertragung über die serielle Schnittstelle zu warten.
+Alle Threads werden im User-Mode ausgeführt.
 
 Alle Threads werden gleich priorisiert bei der Wahl des nächsten ausführbaren Threads.
 Der Scheduler wählt nach dem [Round Robin-Verfahren](https://en.wikipedia.org/wiki/Round-robin_scheduling) den nächsten Thread aus der Liste der lauffähigen Threads.
