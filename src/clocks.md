@@ -22,7 +22,7 @@ fn main() -> ! {
     let rcc = dp.RCC.constrain();
     let clocks = rcc.cfgr
         // Use ST-LINK's 8 MHz clock signal.
-        .use_hse(8.mhz())
+        .use_hse(8.MHz())
         .bypass_hse_oscillator()
         // Set CPU clock to 8 MHz.
         .hclk(8.MHz())
