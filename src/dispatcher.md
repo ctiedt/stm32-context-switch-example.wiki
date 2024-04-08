@@ -145,15 +145,25 @@ Hierfür wird der wiederhergestellte EXC_RETURN-Wert im Link-Register genutzt:
     "bx LR",
 ```
 
-## Stack-Struktur eines neuen Threads
-
-Der Dispatcher erwartet bei der Rückkehr in einen Thread ein bestimmtes Layout des Stacks.
-Beim Einfügen eines Threads wird diese Struktur imitiert.
-
-
 ## Prioritäten: PendSV ganz unten
 
 - Priorität für Dispatcher: PendSV muss nach ganz unten
+
+Die Funktionsweise des Dispatchers erfordert, dass der Kontextwechsel keine andere Exception unterbricht.
+Würde er dies tun, könnten zum Beispiel Exception A auslösen, vom Dispatcher unterbrochen und durch einen anderen Thread ersetzt werden.
+Dies hätte mitunter hohe Latenzzeiten als Konsequenz, da der zuvor unterbrochene Thread erst wieder vom Scheduler ausgewählt werden müsste, bevor die Exception bearbeitet werden könnte.
+Sollte vor diesem Zeitpunkt Exception A nochmals auslösen, könnte diese zweite Behandlung vor der ersten bearbeitet werden, wodurch zum Beispiel Übertragungen des UARTs in der falschen Reihenfolge stattfinden würden.
+Um diesem oder ähnlichen Fällen vorzubeugen, wird der PendSV-Exception die niedrigste Priorität zugewiesen.
+Die Cortex-M4 CPU unterstützt 16 verschiedene Prioritätsstufen für Exceptions mit variabler Anzahl an Bits für *group priority* und *subpriority*.
+Eine Exception A mit einer kleineren group priority unterbricht eine andere Exception B, wenn B eine größere group priority hat.
+Bei gleicher group priority wird B nicht unterbrochen.
+Sollten A und B auf ihre Behandlung warten, wird die Exception mit der geringeren subpriority zuerst behandelt.
+Bei gleicher subpriority wird die Exception mit der geringeren *IRQ number* zuerst behandelt.
+Damit PendSV keine anderen Exceptions unterbrechen kann, wird eine Prioritätsstufe von 15 zugewiesen.
+Im selben Abschnitt werden den SVCall- und SysTick-Exceptions ebenfalls ihre Prioritäten zugewiesen.
+Damit Systemaufrufe den aufrufenden Thread leicht modifizieren können, wird dieselbe Stufe wie für PendSV gewählt.
+Der System-Timer wird mit höherer Priorität als der Systemaufruf behandelt, damit 
+
 
 
 ## Fußnoten
