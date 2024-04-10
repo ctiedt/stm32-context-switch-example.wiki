@@ -14,7 +14,7 @@ Insbesondere können zu diesem Zeitpunkt neue Threads erstellt werden, um direkt
 
 Im aktuelle Zustand gehören zum Zustand eines Threads der Befehlszähler (*program counter*), der Stack-Pointer, Status-, Link- und *general-purpose*-Register.
 Diese müssen beim Wechsel aus einem Thread gespeichert und beim wechsel dahin wiederhergestellt werden.
-Bei der [Bearbeitung einer Exception](kernel.html#ablauf-einer-exception) wird ein Teil dieser Register automatisch von der Hardware auf dem aktiven Stack gespeichert.
+Bei der [Bearbeitung einer Exception](kernel.md#ablauf-einer-exception) wird ein Teil dieser Register automatisch von der Hardware auf dem aktiven Stack gespeichert.
 Übrig bleiben R4-R11.
 Um beim Wechsel zurück in den Thread in den korrekten Modus auf dem korrekten Stack zurückkehren zu können, muss das Link-Register ebenfalls im Kontext eines Threads gespeichert und wiederhergestellt werden.
 Da beim Kontextwechsel direkt auf den Stack-Pointer und CPU-Register zugegriffen wird, muss der Code für die PendSV-Exception genau kontrolliert werden.
@@ -161,8 +161,32 @@ Sollten A und B auf ihre Behandlung warten, wird die Exception mit der geringere
 Bei gleicher subpriority wird die Exception mit der geringeren *IRQ number* zuerst behandelt.
 Damit PendSV keine anderen Exceptions unterbrechen kann, wird eine Prioritätsstufe von 15 zugewiesen.
 Im selben Abschnitt werden den SVCall- und SysTick-Exceptions ebenfalls ihre Prioritäten zugewiesen.
-Damit Systemaufrufe den aufrufenden Thread leicht modifizieren können, wird dieselbe Stufe wie für PendSV gewählt.
-Der System-Timer wird mit höherer Priorität als der Systemaufruf behandelt, damit 
+Damit während der Behandlung eines Systemaufrufs der aufrufende Thread nicht gewechselt wird, hat die SVCall-Exception dieselbe oder höhere Priorität wie PendSV.
+Da PendSV keinen Gebrauch von Systemaufrufen macht, wird dieselbe Stufe gewählt.
+Zuletzt erhält der System-Timer eine leicht höhere Priorität als der SVCall, damit nach der Behandlung eines langes Systemaufrufs (welcher nicht über einen Kernel-Task realisiert wird) der aufrufende Thread unterbrochen werden kann und ein anderer Thread ausgewählt wird.
+Dies geschieht vor dem Start des System-Timers:
+
+```rust
+
+/// Set priority levels of core exceptions. Lower number => higher priority.
+let mut scb = cp.SCB;
+unsafe {
+    /// PendSV must have lowest priority to ensure it is the first exception on the stack.
+    /// This way, the dispatcher (running in PendSV and performing a context switch) can be certain
+    /// that it it not interrupting another exception or interrupt and corrupt its stack.
+    /// Otherwise, we could switch away during an interrupt and block it until we switch back.
+    scb.set_priority(SystemHandler::PendSV, 15);
+    /// Next, SVCall. It serves as a ways to enter kernel mode and make system calls.
+    /// Its priority is the same as PendSV so that the currently active thread (or the next) does
+    /// not change during handling of a system call.
+    /// Setting it to a higher priority would allow the dispatcher to make system calls.
+    scb.set_priority(SystemHandler::SVCall, 15);
+    /// Finally, SysTick. It fires periodically and requests PendSV to run after it returns.
+    /// Its priority is higher than that of SVCall to allow long running system calls to finish
+    /// but then switch to another thread.
+    scb.set_priority(SystemHandler::SysTick, 14);
+}
+```
 
 
 
