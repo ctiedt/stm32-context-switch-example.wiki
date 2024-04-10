@@ -147,8 +147,6 @@ Hierfür wird der wiederhergestellte EXC_RETURN-Wert im Link-Register genutzt:
 
 ## Prioritäten: PendSV ganz unten
 
-- Priorität für Dispatcher: PendSV muss nach ganz unten
-
 Die Funktionsweise des Dispatchers erfordert, dass der Kontextwechsel keine andere Exception unterbricht.
 Würde er dies tun, könnten zum Beispiel Exception A auslösen, vom Dispatcher unterbrochen und durch einen anderen Thread ersetzt werden.
 Dies hätte mitunter hohe Latenzzeiten als Konsequenz, da der zuvor unterbrochene Thread erst wieder vom Scheduler ausgewählt werden müsste, bevor die Exception bearbeitet werden könnte.
@@ -167,7 +165,6 @@ Zuletzt erhält der System-Timer eine leicht höhere Priorität als der SVCall, 
 Dies geschieht vor dem Start des System-Timers:
 
 ```rust
-
 /// Set priority levels of core exceptions. Lower number => higher priority.
 let mut scb = cp.SCB;
 unsafe {
@@ -187,8 +184,6 @@ unsafe {
     scb.set_priority(SystemHandler::SysTick, 14);
 }
 ```
-
-
 
 ## Fußnoten
 
