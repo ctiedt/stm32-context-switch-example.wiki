@@ -67,7 +67,7 @@ Eine Lösung wäre ein nicht-blockierender Algorithmus[^non-blocking], eine noch
 
 Dabei muss darauf geachtet werden, die nächste Übertragung anschließend wieder anzustoßen, sollte die letzte während des Kopiervorgangs vollendet worden sein oder aktuell keine Übertragung stattfinden.
   
-## Probleme: Lange Aufrufe senken performance
+## Probleme: Lange Aufrufe senken Performance
 
 Wie bereits beschrieben, kopiert der Kernel nur so viele Daten, wie gerade in den Puffer passen und versucht nicht, im nächsten Kontextwechsel mehr Daten zu senden.
 Eine solche Implementierung war eine ursprüngliche Motivation hinter dem Kernel-Task, erwies sich jedoch als zu unfair:
