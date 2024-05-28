@@ -19,10 +19,8 @@ pub enum KernelTask {
     WriteTx {
         /// Arguments array (on stack) of corresponding syscall.
         args: *mut u32,
-        /// Total number of bytes to send.
-        total: usize,
         /// Number of bytes left to send.
-        left: usize,
+        len: usize,
         /// Start of data.
         data: *const u8,
         /// Task to unblock.
